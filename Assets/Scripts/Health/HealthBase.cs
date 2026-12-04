@@ -1,7 +1,8 @@
 using UnityEngine;
-
+using System;
 public class HealthBase : MonoBehaviour
 {
+    public Action OnKill;
     public int startLife = 20;
 
     public bool destroyOnkill = false;
@@ -42,6 +43,6 @@ public class HealthBase : MonoBehaviour
         {
             Destroy(gameObject);
         }
-
+        OnKill?.Invoke();
     }
 }

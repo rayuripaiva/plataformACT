@@ -1139,11 +1139,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Player
   myRigidbody: {fileID: 343915449}
   animator: {fileID: 525070494}
+  healthBase: {fileID: 343915451}
   friction: {x: 0.4, y: 0}
   speed: 15
   sprint: 24
   forceJump: 20
   boolRun: Run
+  triggerDeath: Death
 --- !u!50 &343915449
 Rigidbody2D:
   serializedVersion: 5
@@ -1230,7 +1232,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HealthBase
   startLife: 20
-  destroyOnkill: 1
+  destroyOnkill: 0
 --- !u!1001 &387798605
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2057,6 +2059,8 @@ MonoBehaviour:
   damage: 10
   animator: {fileID: 0}
   triggerAttack: Attack
+  triggerDeath: Death
+  timeToDestroy: 1
   healthBase: {fileID: 0}
 --- !u!50 &750062178
 Rigidbody2D:
@@ -4041,6 +4045,8 @@ MonoBehaviour:
   damage: 10
   animator: {fileID: 985253781}
   triggerAttack: Attack
+  triggerDeath: Death
+  timeToDestroy: 1
   healthBase: {fileID: 1547846785}
 --- !u!4 &1547846783
 Transform:
@@ -4097,8 +4103,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 287888972e3b2af46800d7ad7b35cf70, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HealthBase
-  startLife: 20
-  destroyOnkill: 1
+  startLife: 5
+  destroyOnkill: 0
 --- !u!1001 &1549447275
 PrefabInstance:
   m_ObjectHideFlags: 0

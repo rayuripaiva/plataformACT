@@ -5,9 +5,13 @@ using UnityEngine.Rendering;
 
 public class Player : MonoBehaviour
 {
+
+    
+
     [Header("Components")]
     public Rigidbody2D myRigidbody;
     public Animator animator;
+    public HealthBase healthBase;
 
     [Header("Movement Settings")]
     public Vector2 friction = new Vector2(.1f, 0);
@@ -19,8 +23,25 @@ public class Player : MonoBehaviour
 
     [Header("Animation Settings")]
     public string boolRun = "Run";
+    public string triggerDeath = "Death";
 
     private float _currentSpeed;
+    
+
+    private void Awake()
+    {
+        if (healthBase != null)
+        {
+            healthBase.OnKill += OnPlayerKill;
+        }
+    }
+
+    private void OnPlayerKill()
+    {
+        healthBase.OnKill -= OnPlayerKill;
+
+        animator.SetTrigger(triggerDeath);
+    }
 
     private void Update()
     {
