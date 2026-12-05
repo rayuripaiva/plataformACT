@@ -3473,6 +3473,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e77795065fede7b4cb9a601b484430be, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ItemManager
+  uiTextCoins: {fileID: 1871482720}
   coins: 0
 --- !u!4 &1158714750
 Transform:
