@@ -4,7 +4,7 @@ using TMPro;
 public class ItemManager : Singleton<ItemManager>
 {
     public TextMeshProUGUI uiTextCoins;
-    public int coins;
+    public SOint coins;
 
 
 
@@ -14,18 +14,15 @@ public class ItemManager : Singleton<ItemManager>
     }
     private void Reset()
     {
-        coins = 0;
-        UpdateUI();
+        coins.value = 0;
+       
     }
 
     public void AddCoins(int amount = 1)
     {
-        coins += amount;
-        UpdateUI();
+        coins.value += amount;
+        
     }
 
-    private void UpdateUI()
-    {
-        UIinGameManager.UpdateTextCoins(coins.ToString());
-    }
+    
 }
