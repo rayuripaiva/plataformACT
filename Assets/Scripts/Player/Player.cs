@@ -13,17 +13,10 @@ public class Player : MonoBehaviour
     public Animator animator;
     public HealthBase healthBase;
 
-    [Header("Movement Settings")]
-    public Vector2 friction = new Vector2(.1f, 0);
-    public float speed;
-    public float sprint;
+    [Header("Setup")]
 
-    [Header("Jump Settings")]
-    public float forceJump = 2f;
-
-    [Header("Animation Settings")]
-    public string boolRun = "Run";
-    public string triggerDeath = "Death";
+    public SOPlayerSetup soPlayerSetup;
+   
 
     private float _currentSpeed;
     
@@ -40,7 +33,7 @@ public class Player : MonoBehaviour
     {
         healthBase.OnKill -= OnPlayerKill;
 
-        animator.SetTrigger(triggerDeath);
+        animator.SetTrigger(soPlayerSetup.triggerDeath);
     }
 
     private void Update()
@@ -52,35 +45,35 @@ public class Player : MonoBehaviour
     private void Moviment()
     {
         if (Input.GetKey(KeyCode.LeftShift))
-            _currentSpeed = sprint;
+            _currentSpeed = soPlayerSetup.sprint;
         else
-            _currentSpeed = speed;
+            _currentSpeed = soPlayerSetup.speed;
 
 
         if (Input.GetKey(KeyCode.LeftArrow))
         {
             myRigidbody.linearVelocity = new Vector2(-_currentSpeed, myRigidbody.linearVelocity.y);
-            animator.SetBool(boolRun, true);
+            animator.SetBool(soPlayerSetup.boolRun, true);
             transform.localScale = new Vector3(-1, 1, 1); 
         }
         else if (Input.GetKey(KeyCode.RightArrow))
         {
             myRigidbody.linearVelocity = new Vector2(_currentSpeed, myRigidbody.linearVelocity.y);
-            animator.SetBool(boolRun, true);
+            animator.SetBool(soPlayerSetup.boolRun, true);
             transform.localScale = new Vector3(1, 1, 1); 
         }
         else
         {
-            animator.SetBool(boolRun, false);
+            animator.SetBool(soPlayerSetup.boolRun, false);
         }
 
         if (myRigidbody.linearVelocity.x > 0)
         {
-            myRigidbody.linearVelocity -= friction;
+            myRigidbody.linearVelocity -= soPlayerSetup.friction;
         }
         else if (myRigidbody.linearVelocity.x < 0)
         {
-            myRigidbody.linearVelocity += friction;
+            myRigidbody.linearVelocity += soPlayerSetup.friction;
         }
     }
 
@@ -88,6 +81,6 @@ public class Player : MonoBehaviour
     private void Jump()
     {
         if (Input.GetKeyDown(KeyCode.Space))
-            myRigidbody.linearVelocity = Vector2.up * forceJump;
+            myRigidbody.linearVelocity = Vector2.up * soPlayerSetup.forceJump;
     }
 }

@@ -1140,12 +1140,7 @@ MonoBehaviour:
   myRigidbody: {fileID: 343915449}
   animator: {fileID: 525070494}
   healthBase: {fileID: 343915451}
-  friction: {x: 0.4, y: 0}
-  speed: 15
-  sprint: 24
-  forceJump: 20
-  boolRun: Run
-  triggerDeath: Death
+  soPlayerSetup: {fileID: 11400000, guid: b168b073060c2e144ba4190aa1b78b4e, type: 2}
 --- !u!50 &343915449
 Rigidbody2D:
   serializedVersion: 5
@@ -4336,24 +4331,6 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
---- !u!1 &1608662686 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 8835229685202505509, guid: 00afc9fb4087652419d090da0b825d97, type: 3}
-  m_PrefabInstance: {fileID: 1681376674}
-  m_PrefabAsset: {fileID: 0}
---- !u!210 &1608662687
-SortingGroup:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1608662686}
-  m_Enabled: 1
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
-  m_SortingOrder: 15
-  m_SortAtRoot: 0
-  m_Sort3DAs2D: 0
 --- !u!1 &1610068505
 GameObject:
   m_ObjectHideFlags: 0
@@ -4693,10 +4670,7 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 8835229685202505509, guid: 00afc9fb4087652419d090da0b825d97, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1608662687}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 00afc9fb4087652419d090da0b825d97, type: 3}
 --- !u!1 &1700758461
 GameObject:
