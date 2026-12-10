@@ -1,12 +1,13 @@
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.Rendering;
 
 public class Player : MonoBehaviour
 {
 
-    
+
 
     [Header("Components")]
     public Rigidbody2D myRigidbody;
@@ -16,9 +17,16 @@ public class Player : MonoBehaviour
     [Header("Setup")]
 
     public SOPlayerSetup soPlayerSetup;
-   
+
 
     private float _currentSpeed;
+
+    [Header("Jump Collision Check")]
+    public Collider2D collider2D;
+    public float distToGround;
+    public float spaceToGround = .1f;
+    public ParticleSystem jumpVFX;
+
     
 
     private void Awake()
@@ -27,6 +35,17 @@ public class Player : MonoBehaviour
         {
             healthBase.OnKill += OnPlayerKill;
         }
+
+        if (collider2D != null)
+        { 
+            distToGround = collider2D.bounds.extents.y;
+        }
+    }
+
+    private bool IsGrounded()
+    {
+        Debug.DrawRay(transform.position, -Vector2.up, Color.magenta, distToGround + spaceToGround);
+        return Physics2D.Raycast(transform.position, -Vector2.up, distToGround + spaceToGround);
     }
 
     private void OnPlayerKill()
@@ -38,6 +57,7 @@ public class Player : MonoBehaviour
 
     private void Update()
     {
+        IsGrounded();
         Moviment();
         Jump();
     }
@@ -80,7 +100,17 @@ public class Player : MonoBehaviour
 
     private void Jump()
     {
-        if (Input.GetKeyDown(KeyCode.Space))
+        if (Input.GetKeyDown(KeyCode.Space) && IsGrounded())
+        {
             myRigidbody.linearVelocity = Vector2.up * soPlayerSetup.forceJump;
+            PlayJumpVFX();
+        }
     }
+
+
+    private void PlayJumpVFX()
+    {
+        if (jumpVFX != null) jumpVFX.Play();
+    }
+
 }
