@@ -3,6 +3,12 @@ using UnityEngine;
 public class ItemCollectableBase : MonoBehaviour
 {
     public string compareTag = "Player";
+    public ParticleSystem particleSystem;
+
+    public float timeToHide = 3;
+    public GameObject graphicItem;
+
+    
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
@@ -14,13 +20,20 @@ public class ItemCollectableBase : MonoBehaviour
 
     protected virtual void Collect()
     {
-
-        gameObject.SetActive(false);
+        if (graphicItem != null) graphicItem.SetActive(false);
+        Invoke("HideObject", timeToHide);
         OnCollect();
+    }
+
+    private void HideObject()
+    {
+        gameObject.SetActive(false);
     }
 
     protected virtual void OnCollect()
     {
+        if (particleSystem != null) particleSystem.Play();
+       
 
     }
 }
